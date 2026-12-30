@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Would you send the money? • M2SP</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top right,#154777,#051120 70%);color:#f2f8ff;font:1.1rem/1.5 system-ui;margin:0;min-height:100vh}main{max-width:42rem;margin:auto;padding:2rem 1.2rem}header{font-weight:900;display:flex;justify-content:space-between;gap:1rem}small,a{color:#63dfff}progress{width:100%;height:.65rem;accent-color:#64f2bf;margin:1.2rem 0}h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.12;margin:.65rem 0 1.4rem;letter-spacing:-.04em}blockquote{background:#e7f3ff;color:#071d31;padding:1rem 1.35rem;border-radius:1rem 1rem 1rem 0;margin:0 0 1.8rem}button{font:inherit;font-weight:650;display:block;border:1px solid #5985ab;border-radius:.9rem;background:#102942;color:white;margin:.7rem 0;width:100%;text-align:left;padding:1rem;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #ffb269}button:hover{background:#154369}button:disabled{opacity:.68;cursor:default}button.right,#next{color:#021924;background:#6aefc2;opacity:1}#next{margin:1.4rem 0;text-align:center}footer{font-size:.88rem;color:#abc9e1;margin-top:2.5rem}#feedback{color:#d7ebff}#feedback strong{color:#ffbd80}#feedback:focus,h1:focus{outline:none}
+main{overflow-wrap:anywhere}button:focus-visible,a:focus-visible{outline-offset:3px}#feedback{margin-top:1rem;border-left:.25rem solid #ffbd80;padding-left:1rem}#feedback:focus,h1:focus{outline:2px dotted #63dfff;outline-offset:3px}</style><main><header>M2SP <small>FAMILY SCAM QUIZ</small></header>
+<progress max="10" value="0" aria-label="Questions answered"></progress>
+<div id="stage"></div><noscript>Enable JavaScript locally to play. For an unexpected money request, call a number you already trust.</noscript>
+<footer>Fictional examples. Your score stays on this page. No sign-in or tracking.<br><a href="https://antifraudcentre-centreantifraude.ca/scams-fraudes/emergency-urgence-eng.htm">Canadian Anti-Fraud Centre</a> · <a href="https://competition-bureau.canada.ca/en/fraud-and-scams/tips-and-advice/how-report-fraud-and-scams-canada">Report fraud in Canada</a> · <a href="https://m2sp.ca/support">Free written tech help</a><br><span style="opacity:.8">Licensed under Apache 2.0</span></footer></main>
+<script>
+const rounds=[
+["Mom, I lost my phone.","This is my new number. Can you send $450 for a replacement?","Which number do you call?","The one in the new text","The one already saved",1,"Call the saved number.","Leave the text. Open Contacts and call the person using a number you already trust.","No answer? Try someone who can reach them in person."],
+["It sounds just like her.","You get a voice note. She sounds scared and asks for a transfer.","What’s a safer check?","An independent check","A voice you recognize",0,"A voice can fool you.","Even familiar voices can be imitated. Reach the person through a separate, trusted channel.","Use your usual family contact, even if the voice sounds right."],
+["Please don’t tell Dad.","I’m embarrassed. Promise you won’t tell anyone. I need this in ten minutes.","What would you do first?","Keep it between you two","Talk to someone you trust",1,"Break the secrecy.","A demand for privacy can isolate you. Call someone you trust to help check the story.","Try saying “I got a worrying text. Can you check on them?”"],
+["The name looks right.","Your screen says the call is from your bank. The caller knows your name.","How do you reach the bank?","Use the number on your card","Tap the latest incoming call",0,"Start a fresh call.","Caller ID can be faked. Hang up. From a different phone if possible, dial the number printed on your card.","Skip Recents. Never use a number supplied by the caller."],
+["A code just arrived.","A caller says they can stop a transfer if you read back the code on your phone.","What stays private?","Only the account password","The password and the code",1,"Keep the code private.","A one-time code can authorize a login or transaction. End the call and contact the bank directly.","If you shared a code, contact the institution immediately."],
+["Here’s the payment link.","A text takes you to a page with a familiar logo. It asks for your banking sign-in.","Where do you sign in?","In your usual banking app","On the page from the text",0,"Close that page.","A familiar logo can be copied. Open your app yourself to check the account for messages.","If you entered details, contact your bank immediately."],
+["But I know that photo.","The account has your cousin’s portrait and the right last name. It asks for money.","Can you trust the profile?","Yes, the photo matches","No, check another way",1,"Photos can be copied.","Even a familiar account may have changed hands. Call your cousin using an existing contact.","Asking the same account “Is this you?” proves very little."],
+["Nobody is picking up.","The saved number goes to voicemail. A second text says you have two minutes.","What happens to the money?","It stays put while you check","Send a small test amount",0,"Pause the payment.","An unanswered call leaves the story unverified. Try a trusted person who is nearby.","If someone is in immediate danger, call local emergency services."],
+["I already sent it.","You learn your family member is fine. The transfer went to someone else.","Who do you contact first?","The sender, for a refund","Your payment provider",1,"Contact the provider now.","Use an official number. Explain what happened and ask what can be stopped. Recovery isn’t guaranteed.","Keep messages and receipts. Report to local police and the Canadian Anti-Fraud Centre."],
+["Your family’s next text.","Tonight, pick a rule for unexpected requests. Everyone should know it before a stressful moment.","Which rule will you share?","Call a known number first","Trust urgent messages",0,"One family rule.","“If anyone asks for money from a new number, we call a contact we already trust before paying.”","Save this rule in your family chat. Free written tech help at m2sp.ca/support"]
+]
+;
+let i=0,score=0,locked=false;
+const stage=document.querySelector('#stage'),bar=document.querySelector('progress');
+function element(tag,text,id){let el=document.createElement(tag);el.textContent=text;if(id)el.id=id;stage.append(el);return el}
+function focusOn(el){el.tabIndex=-1;el.focus()}
+function show(){
+stage.replaceChildren();bar.value=i;locked=false;
+if(i===rounds.length){
+focusOn(element('h1',score+' of '+rounds.length+' safe choices'));
+element('p','Choose a backup contact together. If the saved number goes to voicemail, who could reach your relative in person?');
+element('blockquote','If someone asks for money from a new number, we call a contact we already trust before paying.');
+element('button','Play again','next').onclick=()=>{score=i=0;show()};return}
+let [title,msg,q,a,b,key,answer,why,tip]=rounds[i];
+element('small','QUESTION '+(i+1)+' / '+rounds.length);let h=element('h1',title);if(i)focusOn(h);
+element('blockquote',msg);element('strong',q);
+let options=[a,b].map((label,j)=>{
+let btn=element('button',(j?'B   ':'A   ')+label);
+btn.onclick=()=>{if(locked)return;locked=true;bar.value=i+1;
+score+=Number(j===key);options.forEach((el,k)=>{el.disabled=true;if(k===key)el.className='right'});
+let result=element('div','','feedback');let bold=document.createElement('strong');
+bold.textContent=(j===key?'Correct. ':'Safer choice is '+(key?'B':'A')+'. ')+answer;
+result.append(bold,document.createElement('br'),why,document.createElement('br'),tip);
+element('button',i===rounds.length-1?'See my score':'Next question','next').onclick=()=>{i++;show()};focusOn(result)};
+return btn})}
+show()
+</script></html>
